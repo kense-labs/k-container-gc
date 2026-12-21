@@ -3,11 +3,11 @@ import std;
 struct Blob { digest: u8[..71], size: i64, last_used: i64, lease_until: i64, pinned: bool }
 struct Edge { parent: i64, child: i64 }
 struct Candidate { digest: u8[..71], size: i64 }
-fn gc_diagnostic(rc: i64) -> const u8[:] {
+inline fn gc_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; } if rc == 1 { return "invalid inventory or clock"; } if rc == 2 { return "duplicate digest"; }
     if rc == 3 { return "unknown reference"; } return "byte count overflow";
 }
-fn canonical(s: const u8[:]) -> bool {
+inline fn canonical(s: const u8[:]) -> bool {
     if s.len != 71 || !starts_with(s, "sha256:") { return false; }
     for c in s[7..] { if !ascii::is_digit(c) && !(c >= 97 && c <= 102) { return false; } } return true;
 }
